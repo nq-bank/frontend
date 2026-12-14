@@ -25,7 +25,7 @@ just desktop        # tauri build (локально, в CI не собирает
 ## Артефакты
 
 - Веб: `dist/` (CI job `web` → artifact `web-dist`)
-- APK: `src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk` (CI job `android-apk` → artifact `android-apk`, debug-сборка без release-подписи)
+- APK: `src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk` (CI job `android-apk` → artifact `android-apk`). Сборка debug (`--debug`), подписана debug-ключом и устанавливается на устройство; release APK без подписи Android не устанавливает.
 
 В git не коммитятся: `node_modules`, `dist`, `src-tauri/target`, `src-tauri/gen/android`.
 

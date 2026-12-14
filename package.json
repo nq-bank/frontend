@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
-    "tauri:build:apk": "tauri android build --apk",
+    "tauri:build:apk": "tauri android build --apk --debug --ci",
     "tauri:build:desktop": "tauri build"
   },
   "dependencies": {

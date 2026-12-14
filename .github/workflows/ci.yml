@@ -53,7 +53,8 @@ jobs:
           } >> "$GITHUB_ENV"
       - run: pnpm install --frozen-lockfile
       - run: pnpm tauri android init
-      - run: pnpm tauri android build --apk
+      # --debug: подписан debug-ключом и устанавливается на устройство (release без подписи Android не ставит)
+      - run: pnpm tauri android build --apk --debug --ci
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
