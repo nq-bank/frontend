@@ -43,3 +43,5 @@ src-tauri/          — Tauri 2.x (Cargo.toml, tauri.conf.json, build.rs, src/ma
 ## CI
 
 `.github/workflows/ci.yml`: два job'а — быстрый `web` (без Rust/Android SDK) и `android-apk` (Rust multi-target + Java 17 + Android SDK/NDK, `tauri android init`, debug APK).
+
+Релиз по тегу: пуш тега `v*` (например `v0.1.0`) запускает тот же CI, а job `android-apk` дополнительно прикладывает собранный `.apk` в GitHub Release этого тега.
