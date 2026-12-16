@@ -9,6 +9,9 @@ export default function Layout() {
           <NavLink to="/" end className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
             Home
           </NavLink>
+          <NavLink to="/users" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Users
+          </NavLink>
           <NavLink to="/about" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
             About
           </NavLink>
