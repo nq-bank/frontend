@@ -89,7 +89,19 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm tauri android init
       # --debug: подписан debug-ключом и устанавливается на устройство (release без подписи Android не ставит)
-      - run: pnpm tauri android build --apk --debug --ci
+      # Ретраи: Gradle резолвит зависимости с Maven Central; на общих IP GitHub-раннеров
+      # периодически ловим 429 Too Many Requests на этапе конфигурации — это транзиентно,
+      # повторный запуск той же команды (кэши/артефакты на месте) обычно проходит.
+      - name: Build debug APK (retry on transient Gradle/Maven errors)
+        run: |
+          for attempt in 1 2 3; do
+            if pnpm tauri android build --apk --debug --ci; then
+              exit 0
+            fi
+            echo "tauri android build attempt $attempt failed" >&2
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep $((attempt * 30))
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
