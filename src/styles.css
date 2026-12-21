@@ -1,8 +1,34 @@
+@import "./styles-landing.css";
+
+/* ============================================================
+   NQ Банк — дизайн-токены и база (светлая тема по умолчанию)
+   ============================================================ */
 :root {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: light dark;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #17171b;
+  --surface: #f5f6f8;
+  --accent: #ffdd2d;
+  --accent-foreground: #17171b;
+  --muted-foreground: #3f434a;
+  --border: #e7e8ec;
+  --focus: var(--foreground);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+html.dark {
+  color-scheme: dark;
+  --background: #0d0e11;
+  --foreground: #f2f3f5;
+  --surface: #16171b;
+  --muted-foreground: #a3a7ae;
+  --border: #26272d;
+  --focus: #f2f3f5;
+}
+
+/* ============================================================
+   База
+   ============================================================ */
 * {
   box-sizing: border-box;
 }
@@ -13,10 +39,62 @@ body {
   overflow-x: hidden;
 }
 
-body {
-  margin: 0;
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+input,
+textarea {
+  caret-color: var(--foreground);
+}
+
+:where(a, button, input, [role="tab"]):focus-visible {
+  outline: 2px solid var(--focus, var(--foreground));
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: "Unbounded", "Manrope", system-ui, sans-serif;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ============================================================
+   Внутренние страницы (/users, /about) — как было
+   ============================================================ */
 .layout {
   min-height: 100vh;
   display: flex;
@@ -107,3 +185,266 @@ body {
 .error {
   color: #e5484d;
 }
+
+/* ============================================================
+   Лендинг: каркас
+   ============================================================ */
+.wrap {
+  margin-inline: max(1rem, calc((100% - 1280px) / 2));
+  position: relative;
+}
+
+.landing {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.landing section {
+  scroll-margin-top: 5rem;
+}
+
+.site-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  background: var(--background);
+  box-shadow: 0 1px 0 0 var(--border);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  padding-block: 0.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 1.125rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  border-radius: 0.25rem;
+}
+
+.site-nav a:hover {
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.875rem;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--foreground) 85%, transparent);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--foreground);
+}
+
+.btn-outline:hover {
+  background: var(--surface);
+}
+
+.btn-lg {
+  height: 3rem;
+  padding: 0 1.75rem;
+  font-size: 1rem;
+}
+
+.btn-icon {
+  width: 2.75rem;
+  padding: 0;
+}
+
+.burger {
+  display: inline-flex;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.mobile-menu.open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem max(1rem, calc((100% - 1280px) / 2)) 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.mobile-menu a {
+  padding: 0.75rem;
+  border-radius: 0.25rem;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+}
+
+.mobile-menu a:hover {
+  background: var(--surface);
+}
+
+@media (min-width: 640px) {
+  .burger {
+    display: none;
+  }
+  .mobile-menu .btn {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-nav {
+    display: flex;
+  }
+}
+
+/* ============================================================
+   Лендинг: hero — committed-жёлтый
+   ============================================================ */
+.hero {
+  background: var(--accent);
+  color: #17171b;
+  --focus: #17171b;
+}
+
+.hero .wrap {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: 5rem;
+  padding-block: 2rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.hero-title {
+  font-family: "Unbounded", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.hero-sub {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero .btn-outline {
+  border-color: #17171b;
+  color: #17171b;
+}
+
+.hero .btn-outline:hover {
+  background: color-mix(in srgb, #17171b 10%, transparent);
+}
+
+.proof,
+.stores {
+  width: 100%;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(23, 23, 27, 0.2);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.stores {
+  border-top: none;
+  padding-top: 0;
+  color: rgba(23, 23, 27, 0.8);
+}
+
+@media (min-width: 640px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  .hero-actions {
+    flex-direction: row;
+  }
+  .stores {
+    display: block;
+  }
+}
+
