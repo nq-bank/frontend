@@ -124,18 +124,6 @@
   }
 }
 
-/* Переключатель темы: иконка по текущей теме */
-.theme-icon-moon {
-  display: none;
-}
-
-html.dark .theme-icon-sun {
-  display: none;
-}
-
-html.dark .theme-icon-moon {
-  display: block;
-}
 
 /* Секции */
 .section {

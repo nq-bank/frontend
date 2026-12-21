@@ -16,7 +16,7 @@ export default function Hero() {
           <div className="hero-text">
             <h1 className="hero-title enter">
               Банк, где деньги{" "}
-              <span style={{ position: "relative", display: "inline-block" }}>
+              <span style={{ position: "relative", display: "inline-block", zIndex: 0 }}>
                 работают
                 <span
                   aria-hidden
@@ -26,6 +26,7 @@ export default function Hero() {
                     height: "0.75rem",
                     borderRadius: "0.25rem",
                     background: "var(--background)",
+                    zIndex: -1,
                   }}
                 />
               </span>{" "}

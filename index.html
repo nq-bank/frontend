@@ -9,6 +9,18 @@
     />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <title>NQ Банк — карта, кредиты, вклады и инвестиции онлайн</title>
+    <style>
+      /* Иконки переключателя темы: инлайн, чтобы CSS-минификатор не вырезал */
+      .theme-icon-moon {
+        display: none;
+      }
+      html.dark .theme-icon-sun {
+        display: none;
+      }
+      html.dark .theme-icon-moon {
+        display: block;
+      }
+    </style>
     <script>
       try {
         if (localStorage.getItem("nq-theme") === "dark")
