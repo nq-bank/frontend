@@ -1,8 +1,6 @@
 import { footerColumns } from "./data";
 import Logo from "./logo";
 
-const storeBadges = ["RuStore", "App Store", "Google Play"];
-
 export default function SiteFooter() {
   return (
     <footer className="site-footer closing">
@@ -31,19 +29,6 @@ export default function SiteFooter() {
             ))}
           </div>
 
-          <div className="app-strip">
-            <div className="strip-text">
-              <p>NQ Банк в вашем телефоне</p>
-              <p>Переводы, вклады и инвестиции: установите приложение за минуту.</p>
-            </div>
-            <div className="strip-badges">
-              {storeBadges.map((store) => (
-                <button key={store} type="button" className="btn btn-outline">
-                  {store}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
 
         <div className="legal">

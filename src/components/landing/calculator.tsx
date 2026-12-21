@@ -1,5 +1,4 @@
 import { useState } from "react";
-import CheckIcon from "@mui/icons-material/Check";
 
 const depositRate = 0.16;
 
@@ -13,11 +12,6 @@ const minAmount = 100_000;
 const maxAmount = 3_000_000;
 const amountStep = 50_000;
 
-const points = [
-  "Пополнение без ограничений",
-  "Снятие процентов в любой день",
-  "Страхование вкладов государства",
-];
 
 const rub = (value: number) =>
   `${new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(value)} ₽`;
@@ -104,14 +98,6 @@ export default function Calculator() {
           </div>
         </div>
 
-        <ul className="calc-points" style={{ marginTop: "1rem" }}>
-          {points.map((point) => (
-            <li key={point}>
-              <CheckIcon className="check" />
-              {point}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

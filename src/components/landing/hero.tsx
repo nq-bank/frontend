@@ -40,10 +40,10 @@ export default function Hero() {
                 Открыть карту
                 <ArrowForwardIcon fontSize="small" />
               </button>
-              <button type="button" className="btn btn-outline">
+              <a href="#app" className="cta-line">
                 <SmartphoneIcon fontSize="small" />
                 Скачать приложение
-              </button>
+              </a>
             </div>
             <p className="proof enter d3 tabular">
               <b>2,4 млн</b> клиентов доверяют NQ · <b>4,9</b> в сторах ·

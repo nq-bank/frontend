@@ -1,7 +1,7 @@
 import { useState } from "react";
 import CheckIcon from "@mui/icons-material/Check";
 import DownloadIcon from "@mui/icons-material/Download";
-import { appChips, appStores } from "./data";
+import { appStores } from "./data";
 import Logo from "./logo";
 
 const rub = (value: number) =>
@@ -230,14 +230,6 @@ export default function MobileApp() {
           </div>
         </div>
 
-        <div className="app-chips">
-          <span className="chip-label">Ещё в приложении:</span>
-          {appChips.map((chip) => (
-            <span key={chip} className="chip">
-              {chip}
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );
