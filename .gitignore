@@ -8,3 +8,5 @@ dist/
 src-tauri/target/
 src-tauri/gen/android/
 *.log
+
+.taste-skill/

@@ -8,7 +8,7 @@ export default function Layout() {
     <div className="layout">
       {!isLanding && (
         <header className="header">
-          <span className="logo">frontend</span>
+          <span className="logo">NQ Банк</span>
           <nav className="nav">
             <NavLink to="/" end className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
               Home

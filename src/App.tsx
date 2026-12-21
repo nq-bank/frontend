@@ -7,8 +7,9 @@ import Users from "./pages/Users";
 export default function App() {
   return (
     <Routes>
+      {/* Лендинг — без общего Layout: у него свои шапка и футер */}
+      <Route path="/" element={<Landing />} />
       <Route element={<Layout />}>
-        <Route path="/" element={<Landing />} />
         <Route path="/users" element={<Users />} />
         <Route path="/about" element={<About />} />
       </Route>
