@@ -33,6 +33,11 @@ export default function Faq() {
           })}
         </div>
 
+        <div className="faq-cta" style={{ marginTop: "1.5rem" }}>
+          <a href="#products" className="btn btn-primary">
+            Открыть карту
+          </a>
+        </div>
       </div>
     </section>
   );
