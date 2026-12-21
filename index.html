@@ -1,9 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Frontend</title>
+    <meta
+      name="description"
+      content="NQ Банк — цифровой банк без отделений: дебетовая карта с кэшбэком до 15%, кредиты от 5,9%, вклады до 16% годовых и инвестиции."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>NQ Банк — карта, кредиты, вклады и инвестиции онлайн</title>
+    <script>
+      try {
+        if (localStorage.getItem("nq-theme") === "dark")
+          document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
